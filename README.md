@@ -1,52 +1,28 @@
 # GM-Paintshop
 
-An optional GuriMoon module that restores the station **Paintshop** service CCP cut from the RMR
-client. At a station with the service, pilots can give their ship a faction livery and recolour its
-primary and secondary paint with the client's 15 cut paints. Everyone in space sees the result.
+*A GuriMoon module*
 
-## Install
+Paintshop is an optional module that restores EVE Online's "Paintshop" station service that has existed in data for years with very little in the way of what it is or does. 
+This Module does apply some patches towards the client to build the UI elements to access this service in-station, otherwise majority of the systems here are pre-existing on the client, 
+and GuriMoon has just been updated to tap into these files.
+All your reskins mobs use like Serpentis and Guristas liveries are accessible here and slightly modifabile with custom colors. And also applying of logos using the corp logo edtior
+The colors user here are borrowed from the corp logo editor, which also originates as being apart of the Paintshop before moving on to just be the corp logo editor
 
-Drop this folder into the server's `modules\` and rebuild:
+To use Paintshop module, drop the entire repo folder inside your GuriMoon module folder, and run the rebuild script and start your server up, 
+go in-game and find a station with the service to use by locating it listed amongst the rest of your service icons. 
+To modify values on pricing, See the ESP tool for a new catagory for it towards the bottom.
 
-```powershell
-C:\GuriMoon\rebuild.bat
-```
+## Screenshots
 
-Nothing is installed on the client: the UI is pushed at login like the server's other client
-patches.
+<p align="center">
+  <img src="docs/images/paintshop-1.webp" width="49%" alt="Ship recoloured in red in the station hangar">
+  <img src="docs/images/paintshop-2.webp" width="49%" alt="Ship wearing a faction livery">
+</p>
 
-## Remove
+<p align="center">
+  <img src="docs/images/paintshop-3.webp" width="49%" alt="Bantam with a livery applied">
+  <img src="docs/images/paintshop-4.webp" width="49%" alt="Stock Bantam for comparison">
+</p>
 
-Choose how much to remove:
 
-- **Hide it for now:** set server_settings `paintshop.enabled = 0` (ESP → Paintshop). Ships show
-  stock and the service refuses calls. No rebuild is needed.
-- **Stop sending the UI:** set server_settings `clientPatches.paintshop = 0`. Pilots who log in
-  afterwards get no Paintshop button.
-- **Take it out of the build:** add a `.disabled` file to this folder (or delete it) and rebuild.
-  The core is stock again.
 
-In every case the `paintshop_jobs` table and the "Paintshop Fee" journal type stay. Paint comes
-back when the module does.
-
-## Settings
-
-| server_settings | Default | Meaning |
-|---|---|---|
-| `paintshop.enabled` | 1 | 0 closes the Paintshop and hides all paint |
-| `paintshop.feeLivery` | 500000 | ISK to change the livery |
-| `paintshop.feePrimary` | 150000 | ISK to change the primary paint |
-| `paintshop.feeSecondary` | 150000 | ISK to change the secondary paint |
-| `paintshop.feeEmblem` | 250000 | ISK for a new emblem shape or emblem colour |
-| `clientPatches.paintshop` | 1 | 0 stops pushing the client UI |
-
-Only changed slots are charged. Going back to stock is free. The fee goes to the station owner
-(journal type 1310, "Paintshop Fee").
-
-## Where
-
-The Paintshop opens at stations whose operation includes the service bit 131072. In the stock data
-those are operations 20, 24, 25 and 28 (409 stations). Station services are edited per operation in
-ESP.
-
-See `docs/PAINTSHOP.md` for how it works.
